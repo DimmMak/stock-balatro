@@ -317,3 +317,37 @@ If compute runs out mid-build:
 ---
 
 *This document is the single source of truth. Update it as decisions are made. Push to GitHub after every major change.*
+
+---
+
+## Streak System (Carried from DATAFLOW Millionaire)
+
+Correct answer streaks trigger Pokémon announcements + card payout multipliers:
+
+| Streak | Announcement | Payout Multiplier |
+|---|---|---|
+| 2 | "It's super effective!" | 1.5x |
+| 3 | "Critical hit!" | 2x |
+| 4 | "A critical hit! It's super effective!" | 2x |
+| 5 | "Gained experience rapidly!" | 2.5x |
+| 7 | "Snapped out of confusion!" | 3x |
+| 9 | "Woke up!" | 4x |
+| All 4 correct | "LEVEL UP!" | 5x everything |
+
+Break the streak → "It's not very effective..." Silence hits harder than any wrong answer.
+
+---
+
+## Support Levels (Safe Havens — Carried from DATAFLOW Millionaire)
+
+After completing Q1 and Q2 with a positive portfolio, gains lock in as a Support Level.
+
+| Trigger | Support Level |
+|---|---|
+| End of Quarter 1 (positive) | Lock in Q1 gains |
+| End of Quarter 2 (positive) | Lock in Q2 gains |
+
+- Go broke in Q3 or Q4 → fall back to last Support Level, not zero
+- Q1 or Q2 ends negative → no Support Level set for that quarter
+- Support Levels shown as horizontal lines on the price chart
+- Real technical analysis concept — learning the mechanic = learning the term
