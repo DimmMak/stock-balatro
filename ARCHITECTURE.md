@@ -1,353 +1,246 @@
-# DATAFLOW Millionaire — Master Architecture Document
+# STOCK BALATRO — Master Architecture Document
 
-> Version 1.0 | April 13, 2026
+> Version 1.1 | April 14, 2026
 > Status: Pre-build. This document is the single source of truth before any code is written.
 
 ---
 
 ## Concept
 
-A roguelike learning game that teaches DATAFLOW pipeline concepts through a Who Wants to Be a Millionaire money ladder, Street Fighter 2 character selection, Slay the Spire path mechanics, and Unreal Tournament streak announcements.
+A roguelike deckbuilder that teaches data engineering pipelines and options trading through real stock market simulation. Every run is a new historical market scenario powered by real Yahoo Finance data.
 
-**Core philosophy:** Zero friction. Every second not spent answering questions is wasted time. Minimalism is the design principle.
+**Core philosophy:** The market does what it does. Your edge is how well you read it and how well you know the pipeline.
 
 **The addiction loop:**
-- Simple to enter (paste save card, pick character, answer questions)
-- Deep to master (upgrade combos, character synergies, path strategy)
-- Always fresh (generated questions, random paths, variable rewards)
-- Always progressing (bank grows, titles upgrade, weak spots shrink)
+- Simple to enter — pick a ticker, define your objective, start playing
+- Deep to master — card synergies, options strategies, pipeline mastery
+- Always fresh — different ticker = different historical scenario = different run
+- Always educational — cause and effect through real market events
 
 ---
 
-## The Learning Foundation
+## Core Gameplay Loop
 
-All questions are grounded in the **DATAFLOW framework**:
+Pick ticker + objective
+Draw 3 cards, pick 1 (your options position for the quarter)
+Answer quiz questions (data pipeline topics)
+Real historical price moves (Yahoo Finance — sacred, unchangeable)
+Card resolves based on real price movement
+Quiz performance applies payout multiplier
+Card is consumed
+Next quarter — rebuild your hand with remaining cash
 
-| Letter | Stage |
-|---|---|
-| D | Define |
-| A | Acquire |
-| T | Tidy |
-| A | Archive |
-| F | File |
-| L | Launch |
-| O | Observe |
-
-Questions are **AI-generated every session** — never the same run twice. Hard questions are application-based ("what breaks if..."), not definition-based. Trick questions allowed but must be instructively wrong — wrong answers teach something.
+4 steps. That is it.
 
 ---
 
-## Game Structure
+## The Skill Layer
 
-### Session Flow
-1. Paste save card (or start fresh)
-2. Character select screen (SF2 style)
-3. Path selection (Slay the Spire style)
-4. Warm up round (free, no money)
-5. Main run — 20 questions, money ladder
-6. Bonus stages between rounds (SF2 style)
-7. Session end — weak spots review (brief)
-8. Upgrade store
-9. New save card generated
+Real price is anchored to Yahoo Finance data. You cannot move it.
 
-### The Money Ladder (20 Questions)
-```
-Q1  — $100
-Q2  — $200
-Q3  — $300
-Q4  — $500
-Q5  — $1,000     ⭐ SAFE HAVEN
-Q6  — $2,000
-Q7  — $4,000
-Q8  — $8,000
-Q9  — $16,000
-Q10 — $32,000    ⭐ SAFE HAVEN
-Q11 — $64,000
-Q12 — $125,000
-Q13 — $250,000
-Q14 — $500,000
-Q15 — $600,000
-Q16 — $650,000
-Q17 — $700,000
-Q18 — $750,000
-Q19 — $900,000
-Q20 — $1,000,000 🏆 THUNDER GUN
-```
+What you control:
+- Which card you pick (reading the market)
+- How well you answer quiz questions (your edge)
 
-### Question Format by Round
-- **Early (Q1-7)** — True/False + 2-choice MC, grouped by DATAFLOW topic, definitions
-- **Mid (Q8-14)** — 2-4 choice MC, mixed topics, deeper concepts
-- **Late (Q15-20)** — Application based, mixed, "what breaks if...", diagnose scenarios
-- **Q20 ($1M)** — Free type answer. No options. No lifelines. Pure recall.
+Example:
+Real price moves -8% (Yahoo Finance, sacred)
+Bear Put card played (correct read)
+Base payout: $500
+Quiz 3/3 correct → 1.5x multiplier
+Final payout: $750
 
-### Difficulty Progression
-- Questions escalate within the run like Who Wants to Be a Millionaire
-- Round 1 questions grouped by topic (build the pattern)
-- Round 2-3 questions mixed (test if you own it)
+vs.
+
+Same price, same card
+Quiz 1/3 correct → 0.8x penalty
+Final payout: $400
 
 ---
 
-## Character Select (Street Fighter 2)
+## Poker Cards = Options Positions
 
-8 characters. Each perk mirrors their fighter DNA.
+Cards are consumed every quarter — exactly like real options that expire.
 
-| Character | Fighter DNA | Perk |
-|---|---|---|
-| **Ryu** | Balanced, disciplined, pure fundamentals | No bonus, no weakness — start with 1 extra lifeline |
-| **Ken** | Aggressive twin — more risk, more flash | Double money but no safe havens |
-| **Chun-Li** | Fastest character, speed is her weapon | More time per question |
-| **Guile** | Defensive, calculated, waits you out | Extra safe havens at Q3, Q8, Q15 |
-| **Blanka** | Unpredictable, wild, electric chaos | Random multiplier every round (1x-3x) |
-| **Zangief** | Tank, absorbs punishment | Wrong answer costs nothing once per session |
-| **Dhalsim** | Long reach, stretches past obstacles | Skip 2 questions no penalty |
-| **E. Honda** | Hundred Hand Slap — relentless repetition | Every 3 correct in a row = bonus $10,000 |
-
----
-
-## Path Selection (Slay the Spire)
-
-Before each round, choose your route:
-
-| Path | Questions | Money | Risk |
+| Card | Strategy | Wins When | Cost |
 |---|---|---|---|
-| 🔥 **Elite** | Harder, application-based | Double money | High |
-| 💰 **Normal** | Standard questions | Standard money | Medium |
-| 🛡️ **Safe** | Easier questions | Half money | Low |
+| Bull Call | Buy call spread | Price goes UP | $200 |
+| Bear Put | Buy put spread | Price goes DOWN | $200 |
+| Iron Condor | Sell strangle | Price stays FLAT | $300 |
+| Bear Call | Sell call spread | Price flat or DOWN | $250 |
+| Bull Put | Sell put spread | Price flat or UP | $250 |
+| Straddle | Buy call + put | Price moves BIG either way | $400 |
+| Mystery Box | Random card | Unknown RNG | $100 |
 
-### Map Nodes (between questions)
-- 🔥 **Elite node** — harder question, bigger reward
-- 🏪 **Shop node** — spend money on temporary mid-run boosts
-- 🛌 **Rest node** — recover one lifeline
-- ❓ **Random event** — wild card, anything could happen
+Card Synergies:
+- Bull Call + Straddle → 2x payout on big up moves
+- Bear Put + Iron Condor → always collect something
+- 3x Mystery Box run → chaos run, 3x multiplier on everything
+- Bull Call + Bear Put → delta neutral, volatility only
+
+Special Card: Leech Seed
+Costs more upfront. Survives one losing quarter instead of expiring. Drains cash slowly but keeps you alive.
+
+Card Economy:
+- Win quarter → collect payout → buy better cards next quarter
+- Lose quarter → less cash → cheaper cards → harder to recover
+- Lose two quarters → Mystery Box territory
+- Lose three quarters → Blacked out. Must be revived.
 
 ---
 
-## Lifelines (3 per run)
-
-| Lifeline | What it does |
-|---|---|
-| **50/50** | Removes two wrong answers |
-| **Phone a Friend** | I give you a hint |
-| **Ask the Audience** | I tell you what most people get wrong on this question |
-
-- Lifelines **reset every session** (do not carry over in save card)
-- Extra Lifeline upgrade adds +1 at session start
-
----
-
-## Streak System (Unreal Tournament)
-
-Correct answer streaks trigger announcements + money multipliers:
+## Streak System
 
 | Streak | Announcement | Multiplier |
 |---|---|---|
-| 2 | **"Double!"** | 1.5x |
-| 3 | **"Triple!"** | 2x |
-| 4 | **"Quadruple!"** | 2x |
-| 5 | **"Rampage!"** | 2.5x |
-| 7 | **"Dominating!"** | 3x |
-| 9 | **"Unstoppable!"** | 4x |
-| 20 | **"GODLIKE!"** | 5x everything |
+| 2 | Its super effective! | 1.5x |
+| 3 | Critical hit! | 2x |
+| 4 | A critical hit! Its super effective! | 2x |
+| 5 | Gained experience rapidly! | 2.5x |
+| 7 | Snapped out of confusion! | 3x |
+| 9 | Woke up! | 4x |
+| All 4 quarters | LEVEL UP! | 5x everything |
 
-Break the streak = silence. The silence hits harder than any wrong answer sound.
-
----
-
-## Bonus Stages (SF2 Between Rounds)
-
-Pure upside — no risk, just opportunity.
-
-| Bonus Stage | Challenge | Reward |
-|---|---|---|
-| 🚗 **Car Smash** | 5 true/false in 30 seconds | $25,000 perfect / $10,000 partial |
-| 🛢️ **Barrel Break** | Define 3 terms back to back, no options | $25,000 perfect / $10,000 partial |
-| ✈️ **Plane Bonus** | Explain one concept Feynman style | $25,000 perfect / $10,000 partial |
-
-Character bonuses apply:
-- Honda gets double rewards on Barrel Break
-- Chun-Li gets extra time on Car Smash
-- Blanka gets random bonus stage assigned
+Break the streak → Its not very effective. The silence hits harder than any message.
 
 ---
 
-## Visual Feedback
+## Support Levels
 
-| Event | Visual |
+| Trigger | Result |
 |---|---|
-| Correct answer | Claude logo **POW!!** |
-| Wrong answer | **DIZZY!!** stars spinning |
-| Safe haven reached | **K.O.!!** — you survived |
-| $1M correct | **PERFECT!!** green text |
-| Going broke | **GAME OVER** continue countdown |
-| Streak | POW!! gets bigger each level |
+| End of Q1 positive | Lock in Q1 gains as Support Level 1 |
+| End of Q2 positive | Lock in Q2 gains as Support Level 2 |
+
+- Go broke in Q3 or Q4 → fall back to last Support Level, not zero
+- Quarter ends negative → no Support Level set
+- Displayed as horizontal lines on the price chart
+- Real technical analysis concept — learning the mechanic = learning the term
 
 ---
 
-## Upgrade Store (End of Session Only)
+## Pokemon Message Bank
 
-Spend banked money on permanent upgrades. Upgrades lost if you go broke.
+| Event | Message |
+|---|---|
+| Correct answer | Its super effective! |
+| Correct answer streak | Critical hit! |
+| Wrong answer | Its not very effective... |
+| Wrong answer | Hurt itself in confusion! |
+| Stock crashes | Its fast asleep! |
+| Stock crashes hard | Paralyzed! It cant move! |
+| Stock sideways | Getting dizzy... |
+| Stock surges | Snapped out of confusion! |
+| Stock breakout | Woke up! |
+| Bleeding money | Poisoned! Losing HP... |
+| Badly bleeding | Its badly poisoned! |
+| Card consumed | Fainted! |
+| Went broke | Blacked out! |
+| Quarter win | Enemy defeated! |
+| New quarter | Level up! |
+| New card | A new move was learned! |
+| Support Level locked | A new move was learned! |
+| Perfect quarter | A critical hit! Its super effective! |
 
-| Upgrade | Cost | Effect |
+---
+
+## Real Stock Data Layer
+
+import yfinance as yf
+ticker = yf.Ticker("MU")
+hist = ticker.history(period="2y")
+earnings = ticker.earnings_dates
+info = ticker.info
+
+Price movement per quarter:
+net_result = real_historical_change (Yahoo Finance, sacred)
+payout_multiplier = base + quiz_streak_bonus - wrong_answer_penalty
+final_payout = card_base_payout x payout_multiplier
+
+---
+
+## Quiz Engine (Claude API)
+
+| Quarter | Type | Difficulty |
 |---|---|---|
-| **Extra Lifeline** | $50,000 | +1 lifeline next session |
-| **Safe Haven Shield** | $100,000 | Adds a 3rd safe haven |
-| **Skip Question** | $75,000 | Skip one question no penalty |
-| **Double Money Round** | $150,000 | Next session all prizes doubled |
-| **Weak Spot Eraser** | $200,000 | Remove one item from weak spots list |
-| **Question Preview** | $25,000 | See category before question appears |
-| **Second Chance** | $500,000 | Survive one wrong answer |
-
-### Upgrade Combos (Morrowind spell stacking)
-- **Double Money Round + Safe Haven Shield** → massive earnings protected
-- **Extra Lifeline + Second Chance** → nearly unkillable run
-- **Question Preview + 50/50** → dominant early rounds
+| Q1 | Definitions | Easy |
+| Q2 | Application | Medium |
+| Q3 | Debugging | Hard |
+| Q4 | Synthesis | Expert |
 
 ---
 
-## Title System (Name Color Progression)
+## Product Vision
 
-| Level | Title | Color |
-|---|---|---|
-| 0 | Pipeline Rookie | 🟢 Green |
-| 1 | Data Wrangler | 🔵 Blue |
-| 2 | Pipeline Engineer | 🟡 Yellow |
-| 3 | Data Architect | 🟣 Purple |
-| 4 | DATAFLOW Master | 🟠 Gold |
+This is not a quiz app with a leaderboard. This is financial literacy through roguelike gameplay.
 
-*Title progression requirements: TBD based on cumulative earnings + sessions played*
+By the time someone finishes a few runs they understand:
+- Options expire — their cards got consumed
+- You pay premium upfront — cards cost money
+- Volatility affects value — Straddle only pays on big moves
+- Hedging removes floor — Iron Condor always collects something
+- Edge is execution — quiz performance multiplies payouts
+
+Nobody sat them down and explained derivatives. They just played the game.
 
 ---
 
-## Save Card (Morrowind Character Sheet)
+## Progression and Save Card
 
-Generated at end of every session. Paste at start of next session to restore full game state.
-
-```
---- DATAFLOW MILLIONAIRE SAVE ---
+--- STOCK BALATRO SAVE ---
 Player: [NAME]
-Title: [TITLE] [COLOR EMOJI]
-Character: [SF2 CHARACTER]
-Bank: $[AMOUNT]
-Streak Record: [BEST STREAK THIS SESSION]
-Upgrades Owned: [LIST]
-Weak Spots: [LIST]
+Total Portfolio Value: $[AMOUNT]
+Runs Completed: [NUMBER]
+Win Rate: [PERCENTAGE]
+Holdings:
+  - MU: bought $[PRICE], now $[PRICE], [RETURN]%
+Best Run: [TICKER] +[RETURN]% ([DATE])
 Concepts Mastered: [LIST]
-All Time Best: $[AMOUNT] (Q[NUMBER] - [DATE])
-Sessions Played: [NUMBER]
-Last Session Earnings: $[AMOUNT]
+Weak Spots: [LIST]
 --- END ---
-```
 
-### Going Broke
-- Titles intact — earned through knowledge not money
-- Upgrades lost — bought with money that's gone
-- Bank resets to $1,000 — enough to feel the loss, not start from zero
-- Weak spots stay — knowledge gaps don't disappear
+Going broke → lose cards, keep portfolio holdings, restart with $1,000.
 
 ---
 
-## Multiplayer (Future — Door Left Open)
-
-**Insert Coin screen** — Street Fighter 2 arcade aesthetic
-- "INSERT COIN 25¢" flashing
-- Player 1 / Player 2 slots
-- Same question set, race to answer faster
-- Shared leaderboard
-
-*Not in Version 1. Architecture designed to support it later.*
-
----
-
-## Build Stages (Version 1)
-
-Build in order. Each stage is a playable checkpoint.
+## Build Stages
 
 | Stage | What Gets Built | Playable? |
 |---|---|---|
-| **Stage 1** | Question engine + money ladder + basic UI | ✅ Yes |
-| **Stage 2** | SF2 character select + perks | ✅ Yes |
-| **Stage 3** | Upgrade store + save card generation | ✅ Yes |
-| **Stage 4** | Streak announcer + POW!! animations | ✅ Yes |
-| **Stage 5** | Weak spots review + session end screen | ✅ Yes |
-
-If session cuts off — note which stage is complete. New session: paste GitHub link + "continue from Stage X."
+| Stage 1 | Card system + Yahoo Finance + basic UI | Yes |
+| Stage 2 | Quiz engine + payout multiplier logic | Yes |
+| Stage 3 | Pokemon messages + visual animations | Yes |
+| Stage 4 | Streak system + Support Levels | Yes |
+| Stage 5 | Portfolio system + save card | Yes |
 
 ---
 
 ## Resume Protocol
 
-If compute runs out mid-build:
-1. Note which stage was last completed
-2. Start new conversation
+1. Note last completed stage
+2. New Claude Code session
 3. Share this GitHub link
-4. Say: "Continue building dataflow-millionaire, Stage X is complete"
-5. Build resumes from exact checkpoint
+4. Say: Continue building stock-balatro, Stage X is complete
 
 ---
 
-## Tech Stack (Version 1)
+## Tech Stack
 
-- **React artifact** in Claude chat
-- **Claude API** for question generation
-- **In-memory state** for session
-- **Save card** for persistence between sessions
-- No database, no hosting, no backend
-
----
-
-## Version 2 (Future)
-
-- Claude Code full web app
-- Real database (SQLite or Supabase)
-- Actual SF2 sprite animations
-- Sound effects (UT announcer, SF2 sounds)
-- Multiplayer lobby
-- Slay the Spire path map visual
-- Full character artwork
-- Mobile responsive
+- React frontend
+- Claude API for question generation
+- Yahoo Finance API (yfinance) for real stock data
+- Python/Flask backend for Yahoo Finance calls
+- In-memory state for session
+- Save card for persistence
 
 ---
 
-## Open Questions (Resolve Before Building)
+## Open Questions
 
-- [ ] Title progression — exact requirements (earnings threshold? sessions played?)
-- [ ] Can you own multiples of same upgrade?
-- [ ] Question bank file (`question-bank.md`) or pure AI generation?
-
----
-
-*This document is the single source of truth. Update it as decisions are made. Push to GitHub after every major change.*
+- Yahoo Finance — server-side Flask or client-side proxy?
+- Card prices — fixed or dynamic based on volatility?
+- Cards drawn per quarter — 3 draw pick 1, or open hand?
+- Leech Seed — Stage 1 or later unlock?
 
 ---
 
-## Streak System (Carried from DATAFLOW Millionaire)
-
-Correct answer streaks trigger Pokémon announcements + card payout multipliers:
-
-| Streak | Announcement | Payout Multiplier |
-|---|---|---|
-| 2 | "It's super effective!" | 1.5x |
-| 3 | "Critical hit!" | 2x |
-| 4 | "A critical hit! It's super effective!" | 2x |
-| 5 | "Gained experience rapidly!" | 2.5x |
-| 7 | "Snapped out of confusion!" | 3x |
-| 9 | "Woke up!" | 4x |
-| All 4 correct | "LEVEL UP!" | 5x everything |
-
-Break the streak → "It's not very effective..." Silence hits harder than any wrong answer.
-
----
-
-## Support Levels (Safe Havens — Carried from DATAFLOW Millionaire)
-
-After completing Q1 and Q2 with a positive portfolio, gains lock in as a Support Level.
-
-| Trigger | Support Level |
-|---|---|
-| End of Quarter 1 (positive) | Lock in Q1 gains |
-| End of Quarter 2 (positive) | Lock in Q2 gains |
-
-- Go broke in Q3 or Q4 → fall back to last Support Level, not zero
-- Q1 or Q2 ends negative → no Support Level set for that quarter
-- Support Levels shown as horizontal lines on the price chart
-- Real technical analysis concept — learning the mechanic = learning the term
+This document is the single source of truth. Update it as decisions are made. Push to GitHub after every major change.
